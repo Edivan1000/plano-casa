@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passo a Passo - Casa Nova</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+    color: #1e293b;
+  }
+
+  h2 {
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 5px;
+  }
+
+  p.sub {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .fluxo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    text-align: center;
+    border-left: 8px solid #cbd5e1;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: aparecer 0.6s ease forwards;
+  }
+
+  .titulo {
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .desc {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  /* Cores e atrasos da animação */
+  .meta { border-color: #2563eb; background: #eff6ff; animation-delay: 0.2s; }
+  .pergunta { border-color: #8b5cf6; background: #f5f3ff; border-radius: 30px; animation-delay: 1.0s; }
+  .casa-ok { border-color: #f59e0b; background: #fef3c7; animation-delay: 2.4s; }
+  .semas { border-color: #0284c7; background: #e0f2fe; animation-delay: 3.4s; }
+  .sucesso { border-color: #16a34a; background: #dcfce7; animation-delay: 4.4s; }
+
+  /* Caixa de bifurcação (Não / Sim) */
+  .bifurcacao {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin: 10px 0;
+    opacity: 0;
+    animation: aparecer 0.6s ease forwards;
+    animation-delay: 1.7s;
+  }
+
+  .opcao-alerta {
+    flex: 1.4;
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+    text-align: center;
+    animation: pulsarAlerta 1.5s infinite;
+  }
+
+  .opcao-sim {
+    flex: 0.6;
+    background: #dcfce7;
+    border: 2px solid #22c55e;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #15803d;
+  }
+
+  /* Setas animadas */
+  .seta {
+    font-size: 24px;
+    color: #64748b;
+    margin: 6px 0;
+    opacity: 0;
+    animation: aparecer 0.4s ease forwards, pularSeta 1.2s infinite;
+  }
+
+  .s1 { animation-delay: 0.6s; }
+  .s2 { animation-delay: 2.1s; }
+  .s3 { animation-delay: 2.9s; }
+  .s4 { animation-delay: 3.9s; }
+
+  button.replay {
+    margin-top: 25px;
+    background: #1e293b;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+
+  @keyframes aparecer {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pularSeta {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  @keyframes pulsarAlerta {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(220, 38, 38, 0); }
+    50% { transform: scale(1.03); box-shadow: 0 0 12px rgba(220, 38, 38, 0.4); }
+  }
+</style>
+</head>
+<body>
+
+  <h2>🏠 Plano: Mudança para Casa Nova</h2>
+  <p class="sub">Tudo depende da casa sair primeiro</p>
+
+  <div class="fluxo">
+    
+    <!-- META -->
+    <div class="card meta">
+      <span class="titulo">🎯 OBJETIVO</span>
+      <span class="desc">Cunhada mudar para a casa nova e assinar a carteira sem perder o direito.</span>
+    </div>
+
+    <div class="seta s1">⬇️</div>
+
+    <!-- PERGUNTA ÚNICA -->
+    <div class="card pergunta">
+      <span class="titulo">❓ O contrato da casa já saiu?</span>
+    </div>
+
+    <!-- OPÇÕES -->
+    <div class="bifurcacao">
+      <div class="opcao-alerta">
+        <strong>🛑 SE NÃO SAIU (TUDO TRAVADO):</strong><br>
+        • Ainda não tem o endereço da casa.<br>
+        • <strong>NÃO ASSINAR CARTEIRA!</strong> (Senão a altera parâmetros da renda [AUTÔNOMO] e perde a casa).
+      </div>
+      <div class="opcao-sim">
+        ✅ SE SAIU:<br>Destrava! ⬇️
+      </div>
+    </div>
+
+    <div class="seta s2">⬇️</div>
+
+    <!-- CASA LIBERADA -->
+    <div class="card casa-ok">
+      <span class="titulo">🔑 Passo 1: Casa Liberada</span>
+      <span class="desc">Com o contrato assinado, ela finalmente tem o <strong>endereço oficial</strong>.</span>
+    </div>
+
+    <div class="seta s3">⬇️</div>
+
+    <!-- SEMAS -->
+    <div class="card semas">
+      <span class="titulo">🔵 Passo 2: Ir na SEMAS</span>
+      <span class="desc">Levar o endereço da casa nova para atualizar o cadastro.</span>
+    </div>
+
+    <div class="seta s4">⬇️</div>
+
+    <!-- SUCESSO -->
+    <div class="card sucesso">
+      <span class="titulo">🟢 Passo 3: TUDO RESOLVIDO!</span>
+      <span class="desc">1. Muda para a casa nova.<br>2. Agora sim, pode assinar a carteira de trabalho!</span>
+    </div>
+
+  </div>
+
+  <button class="replay" onclick="location.reload()">🔄 Ver animação novamente</button>
+
+</body>
+</html>
