@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opção 1 - Aguardar Contrato Caixa e SEMAS</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+    color: #1e293b;
+  }
+
+  /* Menu de navegação entre páginas */
+  .nav-paginas {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 20px;
+  }
+
+  .nav-link {
+    flex: 1;
+    text-align: center;
+    padding: 12px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+  }
+
+  .nav-link.atual {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+
+  h2 {
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 5px;
+    font-size: 21px;
+  }
+
+  p.sub {
+    text-align: center;
+    color: #475569;
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+
+  .fluxo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 15px 18px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    text-align: center;
+    border-left: 8px solid #cbd5e1;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: aparecer 0.5s ease forwards;
+  }
+
+  .titulo {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .desc {
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.45;
+  }
+
+  /* Cores e atrasos */
+  .caixa { border-color: #1d4ed8; background: #eff6ff; animation-delay: 0.2s; }
+  .trava { 
+    border-color: #dc2626; 
+    background: #fee2e2; 
+    animation: aparecer 0.5s ease forwards, pulsarAlerta 1.6s infinite;
+    animation-delay: 0.9s;
+  }
+  .pergunta { border-color: #8b5cf6; background: #f5f3ff; border-radius: 28px; animation-delay: 1.7s; }
+  .semas { border-color: #0284c7; background: #e0f2fe; animation-delay: 2.6s; }
+  .sucesso { border-color: #16a34a; background: #dcfce7; animation-delay: 3.4s; }
+
+  .seta {
+    font-size: 22px;
+    color: #64748b;
+    margin: 6px 0;
+    opacity: 0;
+    animation: aparecer 0.4s ease forwards, pularSeta 1.2s infinite;
+  }
+
+  .s1 { animation-delay: 0.5s; }
+  .s2 { animation-delay: 1.3s; }
+  .s3 { animation-delay: 2.2s; }
+  .s4 { animation-delay: 3.0s; }
+
+  button.replay {
+    margin-top: 22px;
+    background: #1e293b;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  @keyframes aparecer {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pularSeta {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  @keyframes pulsarAlerta {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); box-shadow: 0 0 12px rgba(220, 38, 38, 0.35); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO ENTRE AS PÁGINAS -->
+  <div class="nav-paginas">
+    <a href="opcao1.html" class="nav-link atual">🏠 Opção 1: Aguardar</a>
+    <a href="opcao2.html" class="nav-link">🚨 Opção 2: Despejo</a>
+  </div>
+
+  <h2>🏠 Opção 1: Aguardar Tudo Sair</h2>
+  <p class="sub">Ordem obrigatória: Caixa ➡️ Endereço ➡️ SEMAS ➡️ Trabalho Autônomo</p>
+
+  <div class="fluxo">
+    
+    <div class="card caixa">
+      <span class="titulo">🏦 Passo 1: Aguardar Contrato da Caixa</span>
+      <span class="desc">Esperar sair o contrato da casa para assinar na Caixa Econômica Federal.</span>
+    </div>
+
+    <div class="seta s1">⬇️</div>
+
+    <div class="card trava">
+      <span class="titulo">🛑 PROIBIDO ASSINAR CARTEIRA (CLT)</span>
+      <span class="desc">
+        <strong>1. Na Caixa:</strong> Ela declarou ser <strong>autônoma</strong> (CLT dá problema no contrato da casa).<br>
+        <strong>2. No SEMAS:</strong> Sem CLT ela recebe <strong>mais benefício</strong>.
+      </span>
+    </div>
+
+    <div class="seta s2">⬇️</div>
+
+    <div class="card pergunta">
+      <span class="titulo">🔑 Passo 2: Contrato da Caixa Saiu!</span>
+      <span class="desc">Agora ela finalmente tem o <strong>endereço oficial</strong> da casa.</span>
+    </div>
+
+    <div class="seta s3">⬇️</div>
+
+    <div class="card semas">
+      <span class="titulo">🔵 Passo 3: Ir no SEMAS (CadÚnico Individual)</span>
+      <span class="desc">Com o endereço da casa em mãos, fazer a transição e criar o <strong>Cadastro Único Individual</strong> (mantendo sem CLT).</span>
+    </div>
+
+    <div class="seta s4">⬇️</div>
+
+    <div class="card sucesso">
+      <span class="titulo">🟢 Passo 4: Mudança e Trabalho Liberados</span>
+      <span class="desc">
+        • Muda definitivamente para a casa nova.<br>
+        • Pode trabalhar <strong>apenas como autônoma/informal</strong> (sem assinar carteira).
+      </span>
+    </div>
+
+  </div>
+
+  <button class="replay" onclick="location.reload()">🔄 Ver animação novamente</button>
+
+</body>
+</html>
