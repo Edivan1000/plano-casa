@@ -14,59 +14,54 @@
     padding: 20px;
     margin: 0;
     color: #1e293b;
+    transition: background-color 0.3s ease;
   }
 
-  /* Menu Superior (Ideia Central + Botões Nova Aba) */
-  .menu-topo {
+  /* Menu de Abas Internas */
+  .menu-abas {
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
     width: 100%;
     max-width: 480px;
     margin-bottom: 22px;
   }
 
-  .btn-aba {
+  .tab-btn {
     flex: 1;
-    min-width: 130px;
     text-align: center;
-    padding: 12px 8px;
+    padding: 12px 6px;
     border-radius: 10px;
-    text-decoration: none;
     font-weight: bold;
     font-size: 13px;
     border: 2px solid #cbd5e1;
     background: #ffffff;
-    color: #334155;
+    color: #475569;
+    cursor: pointer;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: transform 0.15s;
+    transition: all 0.2s;
   }
 
-  .btn-aba:active {
-    transform: scale(0.97);
+  .tab-btn.ativa-0 { background: #1e293b; border-color: #0f172a; color: #ffffff; }
+  .tab-btn.ativa-1 { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
+  .tab-btn.ativa-2 { background: #dc2626; border-color: #b91c1c; color: #ffffff; }
+
+  /* Controle das Caixas (Esconde / Mostra) */
+  .conteudo-aba {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
   }
 
-  .btn-central {
-    background: #1e293b;
-    border-color: #0f172a;
-    color: #ffffff;
-  }
-
-  .btn-op1 {
-    border-color: #2563eb;
-    color: #1d4ed8;
-    background: #eff6ff;
-  }
-
-  .btn-op2 {
-    border-color: #dc2626;
-    color: #b91c1c;
-    background: #fef2f2;
+  .conteudo-aba.visivel {
+    display: flex;
   }
 
   h2 {
     text-align: center;
     color: #0f172a;
+    margin-top: 0;
     margin-bottom: 5px;
   }
 
@@ -118,6 +113,12 @@
   .casa-ok { border-color: #f59e0b; background: #fef3c7; animation-delay: 2.4s; }
   .semas { border-color: #0284c7; background: #e0f2fe; animation-delay: 3.4s; }
   .sucesso { border-color: #16a34a; background: #dcfce7; animation-delay: 4.4s; }
+  .cinza { border-color: #64748b; background: #f8fafc; }
+  .alerta-card { 
+    border-color: #dc2626; 
+    background: #fee2e2; 
+    animation: aparecer 0.6s ease forwards, pulsarAlerta 1.5s infinite;
+  }
 
   /* Caixa de bifurcação (Não / Sim) */
   .bifurcacao {
@@ -199,74 +200,66 @@
 <body>
 
   <!-- BARRA DE BOTÕES NO TOPO -->
-    <div class="menu-abas">
+  <div class="menu-abas">
     <button id="btn0" class="tab-btn ativa-0" onclick="abrirAba(0)">💡 Ideia Central</button>
     <button id="btn1" class="tab-btn" onclick="abrirAba(1)">🏠 Opção 1</button>
     <button id="btn2" class="tab-btn" onclick="abrirAba(2)">🚨 Opção 2</button>
   </div>
 
+  <!-- ================= ABA 0: IDEIA CENTRAL ================= -->
+  <div id="aba0" class="conteudo-aba visivel">
+    <h2>🏠 Plano: Mudança para Casa Nova</h2>
+    <p class="sub">Ideia Central • Tudo depende da casa sair primeiro</p>
 
-  <h2>🏠 Plano: Mudança para Casa Nova</h2>
-    <div id="aba0" class="conteudo-aba visivel">
-
-  <p class="sub">Ideia Central • Tudo depende da casa sair primeiro</p>
-
-  <div class="fluxo">
-    
-    <!-- META -->
-    <div class="card meta">
-      <span class="titulo">🎯 OBJETIVO</span>
-      <span class="desc">Cunhada mudar para a casa nova e assinar a carteira sem perder o direito.</span>
-    </div>
-
-    <div class="seta s1">⬇️</div>
-
-    <!-- PERGUNTA ÚNICA -->
-    <div class="card pergunta">
-      <span class="titulo">❓ O contrato da casa já saiu?</span>
-    </div>
-
-    <!-- OPÇÕES -->
-    <div class="bifurcacao">
-      <div class="opcao-alerta">
-        <strong>🛑 SE NÃO SAIU (TUDO TRAVADO):</strong><br>
-        • Ainda não tem o endereço da casa.<br>
-        • <strong>NÃO ASSINAR CARTEIRA!</strong> (Senão altera parâmetros da renda [AUTÔNOMO] e perde a casa).
+    <div class="fluxo">
+      <div class="card meta">
+        <span class="titulo">🎯 OBJETIVO</span>
+        <span class="desc">Cunhada mudar para a casa nova e assinar a carteira sem perder o direito.</span>
       </div>
-      <div class="opcao-sim">
-        ✅ SE SAIU:<br>Destrava! ⬇️
+
+      <div class="seta s1">⬇️</div>
+
+      <div class="card pergunta">
+        <span class="titulo">❓ O contrato da casa já saiu?</span>
+      </div>
+
+      <div class="bifurcacao">
+        <div class="opcao-alerta">
+          <strong>🛑 SE NÃO SAIU (TUDO TRAVADO):</strong><br>
+          • Ainda não tem o endereço da casa.<br>
+          • <strong>NÃO ASSINAR CARTEIRA!</strong> (Senão altera parâmetros da renda [AUTÔNOMO] e perde a casa).
+        </div>
+        <div class="opcao-sim">
+          ✅ SE SAIU:<br>Destrava! ⬇️
+        </div>
+      </div>
+
+      <div class="seta s2">⬇️</div>
+
+      <div class="card casa-ok">
+        <span class="titulo">🔑 Passo 1: Casa Liberada</span>
+        <span class="desc">Com o contrato assinado, ela finalmente tem o <strong>endereço oficial</strong>.</span>
+      </div>
+
+      <div class="seta s3">⬇️</div>
+
+      <div class="card semas">
+        <span class="titulo">🔵 Passo 2: Ir na SEMAS</span>
+        <span class="desc">Levar o endereço da casa nova para atualizar o cadastro.</span>
+      </div>
+
+      <div class="seta s4">⬇️</div>
+
+      <div class="card sucesso">
+        <span class="titulo">🟢 Passo 3: TUDO RESOLVIDO!</span>
+        <span class="desc">1. Muda para a casa nova.<br>2. Agora sim, pode assinar a carteira de trabalho!</span>
       </div>
     </div>
 
-    <div class="seta s2">⬇️</div>
-
-    <!-- CASA LIBERADA -->
-    <div class="card casa-ok">
-      <span class="titulo">🔑 Passo 1: Casa Liberada</span>
-      <span class="desc">Com o contrato assinado, ela finalmente tem o <strong>endereço oficial</strong>.</span>
-    </div>
-
-    <div class="seta s3">⬇️</div>
-
-    <!-- SEMAS -->
-    <div class="card semas">
-      <span class="titulo">🔵 Passo 2: Ir na SEMAS</span>
-      <span class="desc">Levar o endereço da casa nova para atualizar o cadastro.</span>
-    </div>
-
-    <div class="seta s4">⬇️</div>
-
-    <!-- SUCESSO -->
-    <div class="card sucesso">
-      <span class="titulo">🟢 Passo 3: TUDO RESOLVIDO!</span>
-      <span class="desc">1. Muda para a casa nova.<br>2. Agora sim, pode assinar a carteira de trabalho!</span>
-    </div>
-
+    <button class="replay" onclick="abrirAba(0)">🔄 Ver animação novamente</button>
   </div>
 
-  <button class="replay" onclick="abrirAba(0)">🔄 Ver animação novamente</button>
-  </div>
-
+  <!-- ================= ABA 1: OPÇÃO 1 (AGUARDAR TUDO) ================= -->
   <div id="aba1" class="conteudo-aba">
     <h2>🏠 Opção 1: Aguardar Tudo Sair</h2>
     <p class="sub">Ordem: Caixa ➡️ Endereço ➡️ SEMAS ➡️ Trabalho Autônomo</p>
@@ -313,7 +306,8 @@
     <button class="replay" onclick="abrirAba(1)">🔄 Ver animação novamente</button>
   </div>
 
-    <div id="aba2" class="conteudo-aba">
+  <!-- ================= ABA 2: OPÇÃO 2 (SAÍDA IMEDIATA) ================= -->
+  <div id="aba2" class="conteudo-aba">
     <h2 style="color: #991b1b;">🚨 Opção 2: Saída Imediata</h2>
     <p class="sub" style="color: #7f1d1d;">Ruptura antes do contrato da Caixa sair</p>
 
@@ -332,19 +326,3 @@
     <div class="seta" style="animation-delay: 1.8s;">⬇️</div>
 
     <div class="card cinza" style="animation-delay: 2.3s;">
-      <span class="titulo">⚠️ Passo 3: Ela Se Resolve Depois Sozinha</span>
-      <span class="desc">
-        Fora da sua casa, ela assume o risco de tentar resolver sozinha:<br>
-        <strong>1.</strong> Conseguir um endereço provisório.<br>
-        <strong>2.</strong> Fazer o CadÚnico individual no SEMAS.<br>
-        <strong>3.</strong> Segurar o contrato da Caixa (sem assinar CLT) e se virar com trabalho autônomo.
-      </span>
-    </div>
-
-    <button class="replay" style="background: #7f1d1d;" onclick="abrirAba(2)">🔄 Ver animação novamente</button>
-  </div>
-
-  
-  
-</body>
-</html>
