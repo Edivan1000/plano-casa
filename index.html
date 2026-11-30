@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Passo a Passo - Casa Nova</title>
+<title>Ideia Central - Plano Casa Nova</title>
 <style>
   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -14,6 +14,54 @@
     padding: 20px;
     margin: 0;
     color: #1e293b;
+  }
+
+  /* Menu Superior (Ideia Central + Botões Nova Aba) */
+  .menu-topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 22px;
+  }
+
+  .btn-aba {
+    flex: 1;
+    min-width: 130px;
+    text-align: center;
+    padding: 12px 8px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.15s;
+  }
+
+  .btn-aba:active {
+    transform: scale(0.97);
+  }
+
+  .btn-central {
+    background: #1e293b;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+
+  .btn-op1 {
+    border-color: #2563eb;
+    color: #1d4ed8;
+    background: #eff6ff;
+  }
+
+  .btn-op2 {
+    border-color: #dc2626;
+    color: #b91c1c;
+    background: #fef2f2;
   }
 
   h2 {
@@ -150,8 +198,15 @@
 </head>
 <body>
 
+  <!-- BARRA DE BOTÕES NO TOPO -->
+  <div class="menu-topo">
+    <span class="btn-aba btn-central">💡 Ideia Central</span>
+    <a href="opcao1.html" target="_blank" class="btn-aba btn-op1">🏠 Opção 1 ↗</a>
+    <a href="opcao2.html" target="_blank" class="btn-aba btn-op2">🚨 Opção 2 ↗</a>
+  </div>
+
   <h2>🏠 Plano: Mudança para Casa Nova</h2>
-  <p class="sub">Tudo depende da casa sair primeiro</p>
+  <p class="sub">Ideia Central • Tudo depende da casa sair primeiro</p>
 
   <div class="fluxo">
     
@@ -173,7 +228,7 @@
       <div class="opcao-alerta">
         <strong>🛑 SE NÃO SAIU (TUDO TRAVADO):</strong><br>
         • Ainda não tem o endereço da casa.<br>
-        • <strong>NÃO ASSINAR CARTEIRA!</strong> (Senão a altera parâmetros da renda [AUTÔNOMO] e perde a casa).
+        • <strong>NÃO ASSINAR CARTEIRA!</strong> (Senão altera parâmetros da renda [AUTÔNOMO] e perde a casa).
       </div>
       <div class="opcao-sim">
         ✅ SE SAIU:<br>Destrava! ⬇️
