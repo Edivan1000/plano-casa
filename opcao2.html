@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opção 2 - Saída Imediata (Refúgio)</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fef2f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+    color: #1e293b;
+  }
+
+  /* Menu de navegação entre páginas */
+  .nav-paginas {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 20px;
+  }
+
+  .nav-link {
+    flex: 1;
+    text-align: center;
+    padding: 12px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+  }
+
+  .nav-link.atual {
+    background: #dc2626;
+    border-color: #b91c1c;
+    color: #ffffff;
+  }
+
+  h2 {
+    text-align: center;
+    color: #991b1b;
+    margin-bottom: 5px;
+    font-size: 21px;
+  }
+
+  p.sub {
+    text-align: center;
+    color: #7f1d1d;
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+
+  .fluxo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 15px 18px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: center;
+    border-left: 8px solid #cbd5e1;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: aparecer 0.5s ease forwards;
+  }
+
+  .titulo {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .desc {
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.45;
+  }
+
+  /* Cores e atrasos */
+  .despejo { 
+    border-color: #dc2626; 
+    background: #fee2e2; 
+    animation: aparecer 0.5s ease forwards, pulsarAlerta 1.6s infinite;
+    animation-delay: 0.2s;
+  }
+  .refugio { border-color: #f59e0b; background: #fef3c7; animation-delay: 1.0s; }
+  .sozinha { border-color: #64748b; background: #f8fafc; animation-delay: 1.9s; }
+
+  .seta {
+    font-size: 22px;
+    color: #64748b;
+    margin: 6px 0;
+    opacity: 0;
+    animation: aparecer 0.4s ease forwards, pularSeta 1.2s infinite;
+  }
+
+  .s1 { animation-delay: 0.6s; }
+  .s2 { animation-delay: 1.5s; }
+
+  button.replay {
+    margin-top: 22px;
+    background: #7f1d1d;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  @keyframes aparecer {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pularSeta {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  @keyframes pulsarAlerta {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); box-shadow: 0 0 12px rgba(220, 38, 38, 0.35); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO ENTRE AS PÁGINAS -->
+  <div class="nav-paginas">
+    <a href="opcao1.html" class="nav-link">🏠 Opção 1: Aguardar</a>
+    <a href="opcao2.html" class="nav-link atual">🚨 Opção 2: Despejo</a>
+  </div>
+
+  <h2>🚨 Opção 2: Saída Imediata</h2>
+  <p class="sub">Ruptura antes do contrato da Caixa sair</p>
+
+  <div class="fluxo">
+    
+    <div class="card despejo">
+      <span class="titulo">🚪 Passo 1: Despejo / Saída Imediata</span>
+      <span class="desc">Ela sai da casa atual imediatamente, <strong>sem esperar</strong> o contrato da Caixa sair.</span>
+    </div>
+
+    <div class="seta s1">⬇️</div>
+
+    <div class="card refugio">
+      <span class="titulo">🏃‍♀️ Passo 2: Buscar Refúgio Urgente</span>
+      <span class="desc">Ela terá que procurar abrigo imediato por conta própria (casa de outro parente, abrigo público ou aluguel).</span>
+    </div>
+
+    <div class="seta s2">⬇️</div>
+
+    <div class="card sozinha">
+      <span class="titulo">⚠️ Passo 3: Ela Se Resolve Depois Sozinha</span>
+      <span class="desc">
+        Fora da sua casa, ela assume o risco de tentar resolver sozinha:<br>
+        <strong>1.</strong> Conseguir um endereço provisório.<br>
+        <strong>2.</strong> Fazer o CadÚnico individual no SEMAS.<br>
+        <strong>3.</strong> Segurar o contrato da Caixa (sem assinar CLT) e se virar com trabalho autônomo.
+      </span>
+    </div>
+
+  </div>
+
+  <button class="replay" onclick="location.reload()">🔄 Ver animação novamente</button>
+
+</body>
+</html>
