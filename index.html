@@ -199,13 +199,16 @@
 <body>
 
   <!-- BARRA DE BOTÕES NO TOPO -->
-  <div class="menu-topo">
-    <span class="btn-aba btn-central">💡 Ideia Central</span>
-    <a href="opcao1.html" target="_blank" class="btn-aba btn-op1">🏠 Opção 1 ↗</a>
-    <a href="opcao2.html" target="_blank" class="btn-aba btn-op2">🚨 Opção 2 ↗</a>
+    <div class="menu-abas">
+    <button id="btn0" class="tab-btn ativa-0" onclick="abrirAba(0)">💡 Ideia Central</button>
+    <button id="btn1" class="tab-btn" onclick="abrirAba(1)">🏠 Opção 1</button>
+    <button id="btn2" class="tab-btn" onclick="abrirAba(2)">🚨 Opção 2</button>
   </div>
 
+
   <h2>🏠 Plano: Mudança para Casa Nova</h2>
+    <div id="aba0" class="conteudo-aba visivel">
+
   <p class="sub">Ideia Central • Tudo depende da casa sair primeiro</p>
 
   <div class="fluxo">
@@ -261,7 +264,87 @@
 
   </div>
 
-  <button class="replay" onclick="location.reload()">🔄 Ver animação novamente</button>
+  <button class="replay" onclick="abrirAba(0)">🔄 Ver animação novamente</button>
+  </div>
 
+  <div id="aba1" class="conteudo-aba">
+    <h2>🏠 Opção 1: Aguardar Tudo Sair</h2>
+    <p class="sub">Ordem: Caixa ➡️ Endereço ➡️ SEMAS ➡️ Trabalho Autônomo</p>
+
+    <div class="card meta" style="animation-delay: 0.2s;">
+      <span class="titulo">🏦 Passo 1: Aguardar Contrato da Caixa</span>
+      <span class="desc">Esperar sair o contrato da casa para assinar na Caixa Econômica Federal.</span>
+    </div>
+
+    <div class="seta" style="animation-delay: 0.6s;">⬇️</div>
+
+    <div class="card alerta-card" style="animation-delay: 1.0s;">
+      <span class="titulo">🛑 PROIBIDO ASSINAR CARTEIRA (CLT)</span>
+      <span class="desc">
+        <strong>1. Na Caixa:</strong> Ela declarou ser <strong>autônoma</strong> (CLT dá problema no contrato da casa).<br>
+        <strong>2. No SEMAS:</strong> Sem CLT ela recebe <strong>mais benefício</strong>.
+      </span>
+    </div>
+
+    <div class="seta" style="animation-delay: 1.7s;">⬇️</div>
+
+    <div class="card pergunta" style="animation-delay: 2.1s;">
+      <span class="titulo">🔑 Passo 2: Contrato da Caixa Saiu!</span>
+      <span class="desc">Agora ela finalmente tem o <strong>endereço oficial</strong> da casa.</span>
+    </div>
+
+    <div class="seta" style="animation-delay: 2.6s;">⬇️</div>
+
+    <div class="card semas" style="animation-delay: 3.0s;">
+      <span class="titulo">🔵 Passo 3: Ir no SEMAS (CadÚnico Individual)</span>
+      <span class="desc">Com o endereço da casa em mãos, fazer a transição e criar o <strong>Cadastro Único Individual</strong> (mantendo sem CLT).</span>
+    </div>
+
+    <div class="seta" style="animation-delay: 3.5s;">⬇️</div>
+
+    <div class="card sucesso" style="animation-delay: 3.9s;">
+      <span class="titulo">🟢 Passo 4: Mudança e Trabalho Liberados</span>
+      <span class="desc">
+        • Muda definitivamente para a casa nova.<br>
+        • Pode trabalhar <strong>apenas como autônoma/informal</strong> (sem assinar carteira).
+      </span>
+    </div>
+
+    <button class="replay" onclick="abrirAba(1)">🔄 Ver animação novamente</button>
+  </div>
+
+    <div id="aba2" class="conteudo-aba">
+    <h2 style="color: #991b1b;">🚨 Opção 2: Saída Imediata</h2>
+    <p class="sub" style="color: #7f1d1d;">Ruptura antes do contrato da Caixa sair</p>
+
+    <div class="card alerta-card" style="animation-delay: 0.2s;">
+      <span class="titulo">🚪 Passo 1: Despejo / Saída Imediata</span>
+      <span class="desc">Ela sai da casa atual imediatamente, <strong>sem esperar</strong> o contrato da Caixa sair.</span>
+    </div>
+
+    <div class="seta" style="animation-delay: 0.7s;">⬇️</div>
+
+    <div class="card casa-ok" style="animation-delay: 1.2s;">
+      <span class="titulo">🏃‍♀️ Passo 2: Buscar Refúgio Urgente</span>
+      <span class="desc">Ela terá que procurar abrigo imediato por conta própria (casa de outro parente, abrigo público ou aluguel).</span>
+    </div>
+
+    <div class="seta" style="animation-delay: 1.8s;">⬇️</div>
+
+    <div class="card cinza" style="animation-delay: 2.3s;">
+      <span class="titulo">⚠️ Passo 3: Ela Se Resolve Depois Sozinha</span>
+      <span class="desc">
+        Fora da sua casa, ela assume o risco de tentar resolver sozinha:<br>
+        <strong>1.</strong> Conseguir um endereço provisório.<br>
+        <strong>2.</strong> Fazer o CadÚnico individual no SEMAS.<br>
+        <strong>3.</strong> Segurar o contrato da Caixa (sem assinar CLT) e se virar com trabalho autônomo.
+      </span>
+    </div>
+
+    <button class="replay" style="background: #7f1d1d;" onclick="abrirAba(2)">🔄 Ver animação novamente</button>
+  </div>
+
+  
+  
 </body>
 </html>
