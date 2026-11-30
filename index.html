@@ -259,7 +259,7 @@
     <button class="replay" onclick="abrirAba(0)">🔄 Ver animação novamente</button>
   </div>
 
-  <!-- ================= ABA 1: OPÇÃO 1 (AGUARDAR TUDO) ================= -->
+    <!-- ================= ABA 1: OPÇÃO 1 (AGUARDAR TUDO) ================= -->
   <div id="aba1" class="conteudo-aba">
     <h2>🏠 Opção 1: Aguardar Tudo Sair</h2>
     <p class="sub">Ordem: Caixa ➡️ Endereço ➡️ SEMAS ➡️ Trabalho Autônomo</p>
@@ -326,3 +326,34 @@
     <div class="seta" style="animation-delay: 1.8s;">⬇️</div>
 
     <div class="card cinza" style="animation-delay: 2.3s;">
+      <span class="titulo">⚠️ Passo 3: Ela Se Resolve Depois Sozinha</span>
+      <span class="desc">
+        Fora da sua casa, ela assume o risco de tentar resolver sozinha:<br>
+        <strong>1.</strong> Conseguir um endereço provisório.<br>
+        <strong>2.</strong> Fazer o CadÚnico individual no SEMAS.<br>
+        <strong>3.</strong> Segurar o contrato da Caixa (sem assinar CLT) e se virar com trabalho autônomo.
+      </span>
+    </div>
+
+    <button class="replay" style="background: #7f1d1d;" onclick="abrirAba(2)">🔄 Ver animação novamente</button>
+  </div>
+
+  <script>
+    function abrirAba(indice) {
+      for (let i = 0; i < 3; i++) {
+        document.getElementById('aba' + i).classList.remove('visivel');
+        document.getElementById('btn' + i).className = 'tab-btn';
+      }
+
+      document.body.style.backgroundColor = (indice === 2) ? '#fef2f2' : '#f0f4f8';
+      document.getElementById('btn' + indice).classList.add('ativa-' + indice);
+
+      const abaAlvo = document.getElementById('aba' + indice);
+      const clone = abaAlvo.cloneNode(true);
+      abaAlvo.parentNode.replaceChild(clone, abaAlvo);
+      clone.classList.add('visivel');
+    }
+  </script>
+
+</body>
+</html>
